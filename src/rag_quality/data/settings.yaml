@@ -1,0 +1,11 @@
+# The threshold comes from "rag-quality tune", which uses the dev questions only.
+evidence_threshold: 0.5
+top_k: 3
+
+# The groups each demo role belongs to. A real system takes them from the login token.
+roles:
+  employee: [all]
+  engineer: [all, engineering]
+  finance: [all, finance]
+  hr: [all, hr]
+  manager: [all, managers]

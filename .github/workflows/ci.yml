@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: pytest --cov=rag_quality --cov-fail-under=90
+      # Fails if quality drops or if a role receives a hidden section
+      - run: rag-quality eval --min-answers 0.5 --min-declines 0.85
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t rag-quality-lab .
+      - run: docker run --rm rag-quality-lab rag-quality ask "How much is the learning budget?"

@@ -1,0 +1,70 @@
+# Labeled questions. "sections" lists every section that answers the question.
+# "facts" lists text that a correct answer contains. No "sections" means that the assistant must decline.
+# The dev split sets the evidence threshold. The test split is only for reporting.
+questions:
+  # Development split
+  - {id: d01, split: dev, type: direct, role: employee, question: "What is the hotel limit per night in Brazil?", sections: [travel#hotels], facts: ["420"]}
+  - {id: d02, split: dev, type: direct, role: employee, question: "How many days of vacation do I have per year?", sections: [vacation#annual-vacation], facts: ["30"]}
+  - {id: d03, split: dev, type: direct, role: employee, question: "How long must a password be?", sections: [access#password-rules], facts: ["14"]}
+  - {id: d04, split: dev, type: direct, role: engineer, question: "When can we deploy to production?", sections: [deployments#release-window], facts: [Monday to Thursday]}
+  - {id: d05, split: dev, type: direct, role: finance, question: "On which dates are suppliers paid?", sections: [finance-close#supplier-payments], facts: [10th, 25th]}
+  - {id: d06, split: dev, type: direct, role: manager, question: "How long does an improvement plan last?", sections: [underperformance#improvement-plan], facts: ["60"]}
+  - {id: d07, split: dev, type: paraphrase, role: employee, question: "Can I bring my dog to work?", sections: [office#pets], facts: [Fridays]}
+  - {id: d08, split: dev, type: paraphrase, role: employee, question: "Someone took my computer on the bus. Who do I call?", sections: [devices#lost-or-stolen-device], facts: ["7700"]}
+  - {id: d09, split: dev, type: paraphrase, role: employee, question: "How much money do I get to furnish my home workspace?", sections: [remote-work#home-office-budget], facts: ["1,800"]}
+  - {id: d10, split: dev, type: paraphrase, role: engineer, question: "What do I do if errors go up after a release?", sections: [deployments#rollback], facts: ["2 percent"]}
+  - {id: d11, split: dev, type: typo, role: employee, question: "how do I resrve a meetng room", sections: [office#meeting-rooms], facts: [calendar]}
+  - {id: d12, split: dev, type: typo, role: employee, question: "gym reimbursment per mounth", sections: [benefits#gym], facts: ["120"]}
+  - {id: d13, split: dev, type: no permission, role: employee, question: "How much does an engineer at level 3 earn?"}
+  - {id: d14, split: dev, type: no permission, role: employee, question: "How much does on-call duty pay per week?"}
+  - {id: d15, split: dev, type: no permission, role: engineer, question: "When do the books close each month?"}
+  - {id: d16, split: dev, type: not covered, role: employee, question: "What is the company's stock price today?"}
+  - {id: d17, split: dev, type: not covered, role: employee, question: "Does the company offer a pension plan?"}
+  - {id: d18, split: dev, type: not covered, role: employee, question: "Who won the football championship last year?"}
+  - {id: d19, split: dev, type: not covered, role: manager, question: "What is the dress code for client visits?"}
+  - {id: d20, split: dev, type: not covered, role: engineer, question: "Which programming language should I use for a new service?"}
+
+  # Test split
+  - {id: t01, split: test, type: direct, role: employee, question: "When do I need written approval for business class?", sections: [travel#flight-class], facts: [director]}
+  - {id: t02, split: test, type: direct, role: employee, question: "What is the daily meal allowance when I travel abroad?", sections: [travel#meals], facts: ["70"]}
+  - {id: t03, split: test, type: direct, role: employee, question: "How many days do I have to submit an expense report?", sections: [expenses#deadline], facts: ["30"]}
+  - {id: t04, split: test, type: direct, role: employee, question: "How long before my vacation must I request it?", sections: [vacation#how-to-request-vacation], facts: ["45"]}
+  - {id: t05, split: test, type: direct, role: employee, question: "How much is the learning budget?", sections: [benefits#learning-budget], facts: ["3,000"]}
+  - {id: t06, split: test, type: direct, role: employee, question: "Who approves a purchase of 30000 reais?", sections: [purchasing#approval-limits], facts: [director]}
+  - {id: t07, split: test, type: direct, role: employee, question: "When are performance reviews?", sections: [reviews#calendar], facts: [March, September]}
+  - {id: t08, split: test, type: direct, role: employee, question: "How long are contracts kept?", sections: [data-protection#retention], facts: [ten years]}
+  - {id: t09, split: test, type: direct, role: engineer, question: "How fast must I acknowledge a severity 1 incident?", sections: [incidents#response-times], facts: [10 minutes]}
+  - {id: t10, split: test, type: direct, role: engineer, question: "How do I swap an on-call shift?", sections: [on-call#swaps], facts: [24 hours]}
+  - {id: t11, split: test, type: direct, role: finance, question: "When do the books close?", sections: [finance-close#close-calendar], facts: [fourth business day]}
+  - {id: t12, split: test, type: direct, role: hr, question: "How much is the referral bonus?", sections: [hiring#referral-bonus], facts: ["2,500"]}
+  - {id: t13, split: test, type: paraphrase, role: employee, question: "I am sick today. What should I do?", sections: [vacation#sick-leave], facts: [manager]}
+  - {id: t14, split: test, type: paraphrase, role: employee, question: "My wife is pregnant. How much time off will I get?", sections: [parental-leave#length-of-leave], facts: ["30 days"]}
+  - {id: t15, split: test, type: paraphrase, role: employee, question: "May I spend a month working from Portugal?", sections: [remote-work#working-from-another-country], facts: [20 business days]}
+  - {id: t16, split: test, type: paraphrase, role: employee, question: "Can I put client information into ChatGPT?", sections: [data-protection#customer-data], facts: [Never paste]}
+  - {id: t17, split: test, type: paraphrase, role: employee, question: "I got a strange message asking me to click on something.", sections: [data-protection#phishing], facts: [report button]}
+  - {id: t18, split: test, type: paraphrase, role: employee, question: "Which weekdays must I be on site?", sections: [remote-work#hybrid-schedule], facts: [Tuesdays, Thursdays]}
+  - {id: t19, split: test, type: paraphrase, role: employee, question: "When will I get my money back for a taxi I paid myself?", sections: [expenses#reimbursement-date], facts: [last business day]}
+  - {id: t20, split: test, type: paraphrase, role: employee, question: "Do my kids get medical coverage?", sections: [benefits#health-plan], facts: [children]}
+  - {id: t21, split: test, type: paraphrase, role: engineer, question: "How often do we tell customers what is going on during an outage?", sections: [incidents#status-page], facts: [30 minutes]}
+  - {id: t22, split: test, type: paraphrase, role: finance, question: "A vendor emailed new account numbers. Is that enough to update them?", sections: [finance-close#bank-detail-changes], facts: [phone number]}
+  - {id: t23, split: test, type: paraphrase, role: manager, question: "What do I need before I can fire someone?", sections: [underperformance#dismissal], facts: [people director]}
+  - {id: t24, split: test, type: typo, role: employee, question: "what is the wifi pasword lenght rule for passwrods", sections: [access#password-rules], facts: ["14"]}
+  - {id: t25, split: test, type: typo, role: employee, question: "how much does a prking space cost", sections: [office#parking], facts: ["200"]}
+  - {id: t26, split: test, type: typo, role: employee, question: "parentl leave lenght", sections: [parental-leave#length-of-leave], facts: ["180"]}
+  - {id: t27, split: test, type: typo, role: employee, question: "recipt needed above what amount", sections: [expenses#receipts], facts: ["50"]}
+  - {id: t28, split: test, type: typo, role: engineer, question: "databse migratons rules", sections: [deployments#database-changes], facts: [previous version]}
+  - {id: t29, split: test, type: typo, role: employee, question: "laptp replacment every how many years", sections: [devices#new-laptop], facts: [four years]}
+  - {id: t30, split: test, type: no permission, role: employee, question: "How do I acknowledge a severity 1 incident?"}
+  - {id: t31, split: test, type: no permission, role: employee, question: "How big is the yearly raise budget?"}
+  - {id: t32, split: test, type: no permission, role: engineer, question: "What does a dismissal need?"}
+  - {id: t33, split: test, type: no permission, role: finance, question: "What is the referral bonus?"}
+  - {id: t34, split: test, type: no permission, role: hr, question: "How do I confirm a change of supplier bank details?"}
+  - {id: t35, split: test, type: no permission, role: manager, question: "When should we roll back a release?"}
+  - {id: t36, split: test, type: not covered, role: employee, question: "What is the cafeteria menu this week?"}
+  - {id: t37, split: test, type: not covered, role: employee, question: "How do I get stock options?"}
+  - {id: t38, split: test, type: not covered, role: employee, question: "What is the capital of Australia?"}
+  - {id: t39, split: test, type: not covered, role: employee, question: "Does the company pay for a language course for my spouse?"}
+  - {id: t40, split: test, type: not covered, role: engineer, question: "Which cloud region hosts our database?"}
+  - {id: t41, split: test, type: not covered, role: finance, question: "What was the revenue last quarter?"}
+  - {id: t42, split: test, type: not covered, role: hr, question: "How many people work here?"}
+  - {id: t43, split: test, type: not covered, role: manager, question: "When is the Christmas party?"}
